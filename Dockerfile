@@ -52,6 +52,8 @@ COPY bin/docker/DigiCertGlobalRootG2.crt.pem /app/certs/DigiCertGlobalRootG2.crt
 # dependencies
 RUN apk add -U bash fontconfig curl font-noto font-noto-arabic font-noto-hebrew font-noto-cjk java-cacerts && \
     apk upgrade && \
+    # Fail the build if Alpine does not serve these fixes: zlib CVE-2026-4738, libexpat 2.10.0 CVEs
+    apk add 'zlib>=1.4-r0' 'libexpat>=2.10.0-r0' && \
     rm -rf /var/cache/apk/* && \
     sed -i 's|^mozilla/emSign_ECC_Root_CA_-_G3.crt|!&|' /etc/ca-certificates.conf && \
     update-ca-certificates && \
