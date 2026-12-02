@@ -54,6 +54,9 @@ RUN apk add -U bash fontconfig curl font-noto font-noto-arabic font-noto-hebrew 
     apk upgrade && \
     # Fail the build if Alpine does not serve these fixes: zlib CVE-2026-4738, libexpat 2.10.0 CVEs
     apk add 'zlib>=1.4-r0' 'libexpat>=2.10.0-r0' && \
+    # Same for the OpenSSL 3.5.10 and busybox 1.37.0-r32 High CVEs (dc-metabase#34)
+    apk add 'openssl>=3.5.10-r0' 'libcrypto3>=3.5.10-r0' 'libssl3>=3.5.10-r0' \
+        'busybox>=1.37.0-r32' 'busybox-binsh>=1.37.0-r32' 'ssl_client>=1.37.0-r32' && \
     rm -rf /var/cache/apk/* && \
     sed -i 's|^mozilla/emSign_ECC_Root_CA_-_G3.crt|!&|' /etc/ca-certificates.conf && \
     update-ca-certificates && \
